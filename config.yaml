@@ -1,0 +1,33 @@
+dataset:
+  name: scifact
+  path: data/scifact
+  beir_dataset: scifact
+  split: test
+
+top_k: 5
+rerank_top_n: 20
+num_queries: 300
+
+embedding_model: BAAI/bge-small-en-v1.5
+reranker_model: BAAI/bge-reranker-base
+gemini_model: gemini-2.5-flash
+
+gemini_rate_limit:
+  requests_per_minute: 5
+  max_retries: 10
+  retry_buffer_seconds: 1.0
+
+rrf_k: 60
+
+generation:
+  temperature: 0.0
+  top_p: 1.0
+  max_output_tokens: 512
+
+results_dir: results
+
+evaluation:
+  mode: retrieval_only # full | retrieval_only
+
+logging:
+  level: INFO
